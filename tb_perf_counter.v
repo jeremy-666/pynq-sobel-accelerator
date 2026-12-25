@@ -23,13 +23,13 @@ module tb_perf_counter;
     initial begin
         repeat (3) @(negedge clk);
         rst_n = 1;
-        for (run = 0; run < 2; run = run + 1) begin   // 連跑兩次
+        for (run = 0; run < 2; run = run + 1) begin   //連跑兩次
             @(negedge clk) start = 1;
             @(negedge clk) begin start = 0; done = 0; end
-            repeat (9) @(negedge clk);  done[0] = 1;  // 第10個週期
-            repeat (5) @(negedge clk);  done[2] = 1;  // 15
-            repeat (5) @(negedge clk);  done[1] = 1;  // 20
-            repeat (5) @(negedge clk);  done[3] = 1;  // 25
+            repeat (9) @(negedge clk);  done[0] = 1;  //第10個週期
+            repeat (5) @(negedge clk);  done[2] = 1;  //15
+            repeat (5) @(negedge clk);  done[1] = 1;  //20
+            repeat (5) @(negedge clk);  done[3] = 1;  //25
             repeat (3) @(negedge clk);
             check(cores[31:0], 10);
             check(cores[63:32], 20);
