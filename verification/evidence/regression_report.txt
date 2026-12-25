@@ -1,0 +1,820 @@
+﻿============================================================
+SOBEL ACCELERATOR REGRESSION TEST
+============================================================
+Date: 2026-12-25 23:12:17
+============================================================
+GENERATING TEST CASES
+============================================================
+
+$ python verification/generate_testcases.py
+Generated: case1_uniform
+Generated: case2_edge
+Generated: case3_random
+All testcases generated successfully.
+
+
+$ python verification/golden_sobel.py
+Processed: case1_uniform
+  Shape: (256, 256)
+  Min: 0
+  Max: 255
+  Nonzero pixels: 1020
+Processed: case2_edge
+  Shape: (256, 256)
+  Min: 0
+  Max: 255
+  Nonzero pixels: 1020
+Processed: case3_random
+  Shape: (256, 256)
+  Min: 0
+  Max: 255
+  Nonzero pixels: 65535
+All golden outputs generated successfully.
+
+
+$ python verification/generate_quad_testcases.py
+==================================================
+Test case: case1_uniform
+Original shape: (256, 256)
+Tiles shape: (4, 129, 129)
+Core 0: (129, 129), 16641 pixels
+Saved: case1_uniform_core0.hex
+Core 1: (129, 129), 16641 pixels
+Saved: case1_uniform_core1.hex
+Core 2: (129, 129), 16641 pixels
+Saved: case1_uniform_core2.hex
+Core 3: (129, 129), 16641 pixels
+Saved: case1_uniform_core3.hex
+==================================================
+Test case: case2_edge
+Original shape: (256, 256)
+Tiles shape: (4, 129, 129)
+Core 0: (129, 129), 16641 pixels
+Saved: case2_edge_core0.hex
+Core 1: (129, 129), 16641 pixels
+Saved: case2_edge_core1.hex
+Core 2: (129, 129), 16641 pixels
+Saved: case2_edge_core2.hex
+Core 3: (129, 129), 16641 pixels
+Saved: case2_edge_core3.hex
+==================================================
+Test case: case3_random
+Original shape: (256, 256)
+Tiles shape: (4, 129, 129)
+Core 0: (129, 129), 16641 pixels
+Saved: case3_random_core0.hex
+Core 1: (129, 129), 16641 pixels
+Saved: case3_random_core1.hex
+Core 2: (129, 129), 16641 pixels
+Saved: case3_random_core2.hex
+Core 3: (129, 129), 16641 pixels
+Saved: case3_random_core3.hex
+==================================================
+ALL QUAD TESTCASES GENERATED
+
+============================================================
+COMPILING ALL TESTBENCHES
+============================================================
+
+$ iverilog -g2012 -s tb_conv_single -o verification/results/sim_single.vvp conv.v verification/tb_conv_single.v
+
+
+$ iverilog -g2012 -s tb_conv_consecutive -o verification/results/sim_consecutive.vvp conv.v verification/tb_conv_consecutive.v
+
+
+$ iverilog -g2012 -s tb_conv_v4 -o verification/results/sim_v4.vvp conv_speed_up_pipeline_in_read_pixel_v4.v verification/tb_conv_v4.v
+
+
+$ iverilog -g2012 -s tb_conv_v4_consecutive -o verification/results/sim_v4_consecutive.vvp conv_speed_up_pipeline_in_read_pixel_v4.v verification/tb_conv_v4_consecutive.v
+
+
+$ iverilog -g2012 -s tb_conv_quad -o verification/results/sim_quad.vvp conv_speed_up_pipeline_in_read_pixel_v4.v verification/tb_conv_quad.v
+
+
+$ iverilog -g2012 -s tb_conv_quad_consecutive -o verification/results/sim_quad_consecutive.vvp conv_speed_up_pipeline_in_read_pixel_v4.v verification/tb_conv_quad_consecutive.v
+
+============================================================
+Baseline Single
+============================================================
+
+$ vvp verification/results/sim_single.vvp +INPUT=verification/testcases/case1_uniform.hex +OUTPUT=verification/results/case1_uniform_single.hex
+Input: verification/testcases/case1_uniform.hex
+Starting single-core simulation
+Written pixels: 65536
+Elapsed cycles: 525827
+Output: verification/results/case1_uniform_single.hex
+SIMULATION COMPLETED
+verification/tb_conv_single.v:152: $finish called at 5258320000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case1_uniform_golden.hex verification/results/case1_uniform_single.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case1_uniform_golden.hex
+Actual:   verification\results\case1_uniform_single.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Baseline Single: case1_uniform
+
+$ vvp verification/results/sim_single.vvp +INPUT=verification/testcases/case2_edge.hex +OUTPUT=verification/results/case2_edge_single.hex
+Input: verification/testcases/case2_edge.hex
+Starting single-core simulation
+Written pixels: 65536
+Elapsed cycles: 525827
+Output: verification/results/case2_edge_single.hex
+SIMULATION COMPLETED
+verification/tb_conv_single.v:152: $finish called at 5258320000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case2_edge_golden.hex verification/results/case2_edge_single.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case2_edge_golden.hex
+Actual:   verification\results\case2_edge_single.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Baseline Single: case2_edge
+
+$ vvp verification/results/sim_single.vvp +INPUT=verification/testcases/case3_random.hex +OUTPUT=verification/results/case3_random_single.hex
+Input: verification/testcases/case3_random.hex
+Starting single-core simulation
+Written pixels: 65536
+Elapsed cycles: 525827
+Output: verification/results/case3_random_single.hex
+SIMULATION COMPLETED
+verification/tb_conv_single.v:152: $finish called at 5258320000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case3_random_golden.hex verification/results/case3_random_single.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case3_random_golden.hex
+Actual:   verification\results\case3_random_single.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Baseline Single: case3_random
+============================================================
+Baseline Consecutive
+============================================================
+
+$ vvp verification/results/sim_consecutive.vvp
+CONSECUTIVE START TEST
+Reset performed only once
+--------------------------------
+Input: verification/testcases/case1_uniform.hex
+Written pixels: 65536
+Elapsed cycles: 525826
+Output: verification/results/case1_consecutive.hex
+FRAME COMPLETED
+--------------------------------
+Input: verification/testcases/case2_edge.hex
+Written pixels: 65536
+Elapsed cycles: 525826
+Output: verification/results/case2_consecutive.hex
+FRAME COMPLETED
+--------------------------------
+Input: verification/testcases/case3_random.hex
+Written pixels: 65536
+Elapsed cycles: 525826
+Output: verification/results/case3_consecutive.hex
+FRAME COMPLETED
+--------------------------------
+ALL THREE FRAMES COMPLETED
+CONSECUTIVE SIMULATION COMPLETED
+verification/tb_conv_consecutive.v:199: $finish called at 15774860000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case1_uniform_golden.hex verification/results/case1_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case1_uniform_golden.hex
+Actual:   verification\results\case1_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Baseline Consecutive: case1_uniform
+
+$ python verification/compare_results.py verification/expected/case2_edge_golden.hex verification/results/case2_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case2_edge_golden.hex
+Actual:   verification\results\case2_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Baseline Consecutive: case2_edge
+
+$ python verification/compare_results.py verification/expected/case3_random_golden.hex verification/results/case3_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case3_random_golden.hex
+Actual:   verification\results\case3_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Baseline Consecutive: case3_random
+============================================================
+V4 Single
+============================================================
+
+$ vvp verification/results/sim_v4.vvp +INPUT=verification/testcases/case1_uniform.hex +OUTPUT=verification/results/case1_uniform_v4.hex
+Input: verification/testcases/case1_uniform.hex
+Starting V4 pipeline simulation
+Written pixels: 65536
+Elapsed cycles: 66823
+Output: verification/results/case1_uniform_v4.hex
+SIMULATION COMPLETED
+verification/tb_conv_v4.v:149: $finish called at 668280000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case1_uniform_golden.hex verification/results/case1_uniform_v4.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case1_uniform_golden.hex
+Actual:   verification\results\case1_uniform_v4.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Single: case1_uniform
+
+$ vvp verification/results/sim_v4.vvp +INPUT=verification/testcases/case2_edge.hex +OUTPUT=verification/results/case2_edge_v4.hex
+Input: verification/testcases/case2_edge.hex
+Starting V4 pipeline simulation
+Written pixels: 65536
+Elapsed cycles: 66823
+Output: verification/results/case2_edge_v4.hex
+SIMULATION COMPLETED
+verification/tb_conv_v4.v:149: $finish called at 668280000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case2_edge_golden.hex verification/results/case2_edge_v4.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case2_edge_golden.hex
+Actual:   verification\results\case2_edge_v4.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Single: case2_edge
+
+$ vvp verification/results/sim_v4.vvp +INPUT=verification/testcases/case3_random.hex +OUTPUT=verification/results/case3_random_v4.hex
+Input: verification/testcases/case3_random.hex
+Starting V4 pipeline simulation
+Written pixels: 65536
+Elapsed cycles: 66823
+Output: verification/results/case3_random_v4.hex
+SIMULATION COMPLETED
+verification/tb_conv_v4.v:149: $finish called at 668280000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case3_random_golden.hex verification/results/case3_random_v4.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case3_random_golden.hex
+Actual:   verification\results\case3_random_v4.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Single: case3_random
+============================================================
+V4 Consecutive
+============================================================
+
+$ vvp verification/results/sim_v4_consecutive.vvp
+CONSECUTIVE START TEST
+Reset performed only once
+--------------------------------
+Input: verification/testcases/case1_uniform.hex
+Written pixels: 65536
+Elapsed cycles: 66822
+Output: verification/results/case1_v4_consecutive.hex
+FRAME COMPLETED
+--------------------------------
+Input: verification/testcases/case2_edge.hex
+Written pixels: 65536
+Elapsed cycles: 66822
+Output: verification/results/case2_v4_consecutive.hex
+FRAME COMPLETED
+--------------------------------
+Input: verification/testcases/case3_random.hex
+Written pixels: 65536
+Elapsed cycles: 66822
+Output: verification/results/case3_v4_consecutive.hex
+FRAME COMPLETED
+--------------------------------
+ALL THREE FRAMES COMPLETED
+CONSECUTIVE SIMULATION COMPLETED
+verification/tb_conv_v4_consecutive.v:199: $finish called at 2004740000 (1ps)
+
+
+$ python verification/compare_results.py verification/expected/case1_uniform_golden.hex verification/results/case1_v4_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case1_uniform_golden.hex
+Actual:   verification\results\case1_v4_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Consecutive: case1_uniform
+
+$ python verification/compare_results.py verification/expected/case2_edge_golden.hex verification/results/case2_v4_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case2_edge_golden.hex
+Actual:   verification\results\case2_v4_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Consecutive: case2_edge
+
+$ python verification/compare_results.py verification/expected/case3_random_golden.hex verification/results/case3_v4_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case3_random_golden.hex
+Actual:   verification\results\case3_v4_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Consecutive: case3_random
+============================================================
+V4 QUAD CORE
+============================================================
+
+$ vvp verification/results/sim_quad.vvp +CASE=case1_uniform
+================================
+QUAD CORE SOBEL SIMULATION
+Test case: case1_uniform
+Number of cores: 4
+Tile size: 129 x 129
+Core 0 input: verification/quad_testcases/case1_uniform_core0.hex
+Core 1 input: verification/quad_testcases/case1_uniform_core1.hex
+Core 2 input: verification/quad_testcases/case1_uniform_core2.hex
+Core 3 input: verification/quad_testcases/case1_uniform_core3.hex
+Core 0 written pixels: 16641
+Core 0 completed
+Core 1 written pixels: 16641
+Core 1 completed
+Core 2 written pixels: 16641
+Core 2 completed
+Core 3 written pixels: 16641
+Core 3 completed
+================================
+ALL FOUR CORES COMPLETED
+Total written pixels: 66564
+Elapsed cycles: 17293
+QUAD SIMULATION COMPLETED
+verification/tb_conv_quad.v:268: $finish called at 172980000 (1ps)
+
+
+$ python verification/merge_quad_results.py case1_uniform
+Core 0: (129, 129)
+Core 1: (129, 129)
+Core 2: (129, 129)
+Core 3: (129, 129)
+==================================================
+QUAD MERGE COMPLETED
+Merged shape: (256, 256)
+Total pixels: 65536
+Output: .\verification\results\case1_uniform_quad.hex
+
+
+$ python verification/compare_results.py verification/expected/case1_uniform_golden.hex verification/results/case1_uniform_quad.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case1_uniform_golden.hex
+Actual:   verification\results\case1_uniform_quad.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Quad: case1_uniform
+
+$ python verification/compare_results.py verification/results/case1_uniform_v4.hex verification/results/case1_uniform_quad.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\results\case1_uniform_v4.hex
+Actual:   verification\results\case1_uniform_quad.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Single vs Quad: case1_uniform
+
+$ vvp verification/results/sim_quad.vvp +CASE=case2_edge
+================================
+QUAD CORE SOBEL SIMULATION
+Test case: case2_edge
+Number of cores: 4
+Tile size: 129 x 129
+Core 0 input: verification/quad_testcases/case2_edge_core0.hex
+Core 1 input: verification/quad_testcases/case2_edge_core1.hex
+Core 2 input: verification/quad_testcases/case2_edge_core2.hex
+Core 3 input: verification/quad_testcases/case2_edge_core3.hex
+Core 0 written pixels: 16641
+Core 0 completed
+Core 1 written pixels: 16641
+Core 1 completed
+Core 2 written pixels: 16641
+Core 2 completed
+Core 3 written pixels: 16641
+Core 3 completed
+================================
+ALL FOUR CORES COMPLETED
+Total written pixels: 66564
+Elapsed cycles: 17293
+QUAD SIMULATION COMPLETED
+verification/tb_conv_quad.v:268: $finish called at 172980000 (1ps)
+
+
+$ python verification/merge_quad_results.py case2_edge
+Core 0: (129, 129)
+Core 1: (129, 129)
+Core 2: (129, 129)
+Core 3: (129, 129)
+==================================================
+QUAD MERGE COMPLETED
+Merged shape: (256, 256)
+Total pixels: 65536
+Output: .\verification\results\case2_edge_quad.hex
+
+
+$ python verification/compare_results.py verification/expected/case2_edge_golden.hex verification/results/case2_edge_quad.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case2_edge_golden.hex
+Actual:   verification\results\case2_edge_quad.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Quad: case2_edge
+
+$ python verification/compare_results.py verification/results/case2_edge_v4.hex verification/results/case2_edge_quad.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\results\case2_edge_v4.hex
+Actual:   verification\results\case2_edge_quad.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Single vs Quad: case2_edge
+
+$ vvp verification/results/sim_quad.vvp +CASE=case3_random
+================================
+QUAD CORE SOBEL SIMULATION
+Test case: case3_random
+Number of cores: 4
+Tile size: 129 x 129
+Core 0 input: verification/quad_testcases/case3_random_core0.hex
+Core 1 input: verification/quad_testcases/case3_random_core1.hex
+Core 2 input: verification/quad_testcases/case3_random_core2.hex
+Core 3 input: verification/quad_testcases/case3_random_core3.hex
+Core 0 written pixels: 16641
+Core 0 completed
+Core 1 written pixels: 16641
+Core 1 completed
+Core 2 written pixels: 16641
+Core 2 completed
+Core 3 written pixels: 16641
+Core 3 completed
+================================
+ALL FOUR CORES COMPLETED
+Total written pixels: 66564
+Elapsed cycles: 17293
+QUAD SIMULATION COMPLETED
+verification/tb_conv_quad.v:268: $finish called at 172980000 (1ps)
+
+
+$ python verification/merge_quad_results.py case3_random
+Core 0: (129, 129)
+Core 1: (129, 129)
+Core 2: (129, 129)
+Core 3: (129, 129)
+==================================================
+QUAD MERGE COMPLETED
+Merged shape: (256, 256)
+Total pixels: 65536
+Output: .\verification\results\case3_random_quad.hex
+
+
+$ python verification/compare_results.py verification/expected/case3_random_golden.hex verification/results/case3_random_quad.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case3_random_golden.hex
+Actual:   verification\results\case3_random_quad.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Quad: case3_random
+
+$ python verification/compare_results.py verification/results/case3_random_v4.hex verification/results/case3_random_quad.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\results\case3_random_v4.hex
+Actual:   verification\results\case3_random_quad.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] Single vs Quad: case3_random
+============================================================
+V4 QUAD CONSECUTIVE
+============================================================
+
+$ vvp verification/results/sim_quad_consecutive.vvp
+================================
+QUAD CONSECUTIVE START TEST
+Reset performed only once
+--------------------------------
+Test case: case1_uniform
+Core 0 written pixels: 16641
+Core 1 written pixels: 16641
+Core 2 written pixels: 16641
+Core 3 written pixels: 16641
+Total written pixels: 66564
+Elapsed cycles: 17292
+ALL FOUR CORES COMPLETED
+FRAME COMPLETED
+--------------------------------
+Test case: case2_edge
+Core 0 written pixels: 16641
+Core 1 written pixels: 16641
+Core 2 written pixels: 16641
+Core 3 written pixels: 16641
+Total written pixels: 66564
+Elapsed cycles: 17292
+ALL FOUR CORES COMPLETED
+FRAME COMPLETED
+--------------------------------
+Test case: case3_random
+Core 0 written pixels: 16641
+Core 1 written pixels: 16641
+Core 2 written pixels: 16641
+Core 3 written pixels: 16641
+Total written pixels: 66564
+Elapsed cycles: 17292
+ALL FOUR CORES COMPLETED
+FRAME COMPLETED
+================================
+ALL THREE FRAMES COMPLETED
+QUAD CONSECUTIVE SIMULATION COMPLETED
+verification/tb_conv_quad_consecutive.v:290: $finish called at 518870000 (1ps)
+
+
+$ python verification/merge_quad_consecutive_results.py case1_uniform
+Core 0: (129, 129)
+Core 1: (129, 129)
+Core 2: (129, 129)
+Core 3: (129, 129)
+==================================================
+QUAD MERGE COMPLETED
+Merged shape: (256, 256)
+Total pixels: 65536
+Output: .\verification\results\case1_uniform_quad_consecutive.hex
+
+
+$ python verification/compare_results.py verification/expected/case1_uniform_golden.hex verification/results/case1_uniform_quad_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case1_uniform_golden.hex
+Actual:   verification\results\case1_uniform_quad_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Quad Consecutive: case1_uniform
+
+$ python verification/merge_quad_consecutive_results.py case2_edge
+Core 0: (129, 129)
+Core 1: (129, 129)
+Core 2: (129, 129)
+Core 3: (129, 129)
+==================================================
+QUAD MERGE COMPLETED
+Merged shape: (256, 256)
+Total pixels: 65536
+Output: .\verification\results\case2_edge_quad_consecutive.hex
+
+
+$ python verification/compare_results.py verification/expected/case2_edge_golden.hex verification/results/case2_edge_quad_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case2_edge_golden.hex
+Actual:   verification\results\case2_edge_quad_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Quad Consecutive: case2_edge
+
+$ python verification/merge_quad_consecutive_results.py case3_random
+Core 0: (129, 129)
+Core 1: (129, 129)
+Core 2: (129, 129)
+Core 3: (129, 129)
+==================================================
+QUAD MERGE COMPLETED
+Merged shape: (256, 256)
+Total pixels: 65536
+Output: .\verification\results\case3_random_quad_consecutive.hex
+
+
+$ python verification/compare_results.py verification/expected/case3_random_golden.hex verification/results/case3_random_quad_consecutive.hex
+==================================================
+SOBEL VERIFICATION REPORT
+==================================================
+Expected: verification\expected\case3_random_golden.hex
+Actual:   verification\results\case3_random_quad_consecutive.hex
+Total pixels:     65536
+Correct pixels:   65536
+Incorrect pixels: 0
+Accuracy:         100.0000%
+Maximum error:    0
+Mean error:       0.0000
+Boundary errors:  0
+Center seam errors: 0
+RESULT: PASS
+
+[PASS] V4 Quad Consecutive: case3_random
+
+============================================================
+PERFORMANCE SUMMARY
+============================================================
+Baseline Single: 525827.00 cycles
+V4 Single: 66823.00 cycles
+V4 Quad: 17293.00 cycles
+V4 Single speedup: 7.8690x
+V4 Quad speedup: 30.4069x
+Quad vs Single speedup: 3.8642x
+Parallel efficiency: 96.60%
+Performance is based on RTL simulation.
+Board and DMA overhead are not included.
+
+============================================================
+FINAL REGRESSION SUMMARY
+============================================================
+Total comparisons: 21
+Passed: 21
+Failed: 0
+Fatal error: False
+Elapsed time: 177.58 seconds
+OVERALL RESULT: PASS
+Report: .\verification\results\regression_report.txt
+Performance CSV: .\verification\results\performance.csv

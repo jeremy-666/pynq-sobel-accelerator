@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated test data
+/testcases/
+/expected/
+/quad_testcases/
+
+# Generated simulation results
+/results/
+
+# Simulation binaries and waveforms
+*.vvp
+*.vcd
+*.fst
+
+# Temporary files
+*.tmp
