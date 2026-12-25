@@ -1,0 +1,19 @@
+﻿Architecture,Test Case,Clock Cycles,Clock MHz,Processing Time (ms),Theoretical FPS
+Baseline Single,case1_uniform,525827,100,5.25827,190.18
+Baseline Single,case2_edge,525827,100,5.25827,190.18
+Baseline Single,case3_random,525827,100,5.25827,190.18
+Baseline Consecutive,case1_uniform,525826,100,5.25826,190.18
+Baseline Consecutive,case2_edge,525826,100,5.25826,190.18
+Baseline Consecutive,case3_random,525826,100,5.25826,190.18
+V4 Single,case1_uniform,66823,100,0.66823,1496.49
+V4 Single,case2_edge,66823,100,0.66823,1496.49
+V4 Single,case3_random,66823,100,0.66823,1496.49
+V4 Consecutive,case1_uniform,66822,100,0.66822,1496.51
+V4 Consecutive,case2_edge,66822,100,0.66822,1496.51
+V4 Consecutive,case3_random,66822,100,0.66822,1496.51
+V4 Quad,case1_uniform,17293,100,0.17293,5782.69
+V4 Quad,case2_edge,17293,100,0.17293,5782.69
+V4 Quad,case3_random,17293,100,0.17293,5782.69
+V4 Quad Consecutive,case1_uniform,17292,100,0.17292,5783.02
+V4 Quad Consecutive,case2_edge,17292,100,0.17292,5783.02
+V4 Quad Consecutive,case3_random,17292,100,0.17292,5783.02
