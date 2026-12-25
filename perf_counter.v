@@ -1,16 +1,16 @@
 `timescale 1ns / 1ps
-//計時器：量start上緣到各核心done上緣經過幾個clock
+// 硬體計時器：量start上升緣到各核心done上升緣經過幾個 clock
 module perf_counter #(
-    parameter N = 4                       // conv 核心數（單核版設 1）
+    parameter N = 4  // conv核心數（單核版設 1）
 )(
     input  wire            clk,
-    input  wire            rst_n,         // 同步、低電位重置
-    input  wire            start,         // 與conv共用的start
-    input  wire [N-1:0]    done,          // 各核心的done
-    output reg  [31:0]     total_cycles,  // 最後一個核心完成時的週期數
-    output reg  [N*32-1:0] core_cycles,   // [31:0]是核心0，依此類推
+    input  wire            rst_n,       //同步、低電位重置
+    input  wire            start,       //與conv共用的start
+    input  wire [N-1:0]    done,        //各核心的done
+    output reg  [31:0]     total_cycles,//最後一個核心完成時的週期數
+    output reg  [N*32-1:0] core_cycles, //[31:0] 是核心 0，依此類推
     output reg             busy,
-    output reg             valid          // 1 =結果可讀
+    output reg             valid        //1 = 結果可讀
 );
     reg         start_d;
     reg [N-1:0] done_d, seen;
@@ -18,7 +18,7 @@ module perf_counter #(
     integer     i;
 
     wire         start_rise = start & ~start_d;
-    wire [N-1:0] done_rise  = done & ~done_d;   // 上一輪殘留的done=1不會誤判
+    wire [N-1:0] done_rise  = done & ~done_d; //上一輪殘留的done=1不會誤判
     wire [31:0]  cnt_next   = cnt + 32'd1;
 
     always @(posedge clk) begin
